@@ -65,6 +65,11 @@ jobs:
             rustfmt --edition 2021 --check "$file"
           done
 
+      - name: Prepare ONNX Runtime library link destinations
+        # ort-sys rc.12 creates symlinks in all three directories, including
+        # examples, before Cargo necessarily creates them in a clean build.
+        run: mkdir -p target/debug/{examples,deps}
+
       - name: Test
         run: cargo test --all-targets --locked
 
