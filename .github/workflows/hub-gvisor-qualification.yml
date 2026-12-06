@@ -116,6 +116,7 @@ jobs:
         working-directory: papers_core
         shell: bash
         env:
+          __CARGO_TEMPORARY_BUILD_DIR_NEW_LAYOUT_OPT_OUT: "1"
           PAPERS_HUB_GVISOR_EXECUTABLE: ${{ github.workspace }}/scirust-hub/target/debug/scirust-hub-gvisor
           PAPERS_HUB_GVISOR_WORKSPACE_ROOT: ${{ runner.temp }}/papers-hub-workspaces
           PAPERS_HUB_GVISOR_WORKSPACE_VOLUME: ${{ runner.temp }}/papers-hub-workspaces/quota-volume
@@ -124,6 +125,7 @@ jobs:
           PAPERS_HUB_GVISOR_IMAGE: rust@sha256:948f9b08a66e7fe01b03a98ef1c7568292e07ec2e4fe90d88c07bb14563c84ff
         run: |
           set -euo pipefail
+          mkdir -p target/debug/{examples,deps}
           mkdir -p "$PAPERS_HUB_GVISOR_WORKSPACE_ROOT"
           mkdir "$PAPERS_HUB_GVISOR_WORKSPACE_VOLUME"
           image="$RUNNER_TEMP/papers-quota.img"
