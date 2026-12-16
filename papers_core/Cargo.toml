@@ -30,7 +30,7 @@ tracing = { version = "0.1", features = ["std"] }
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
 metrics = "0.22"
 metrics-exporter-prometheus = "0.13"
-wasmtime = { version = "48.0.5", features = ["cranelift"] }
+wasmtime = { version = "48.0.11", features = ["cranelift"] }
 ort = { version = "=2.0.0-rc.12", features = ["cuda", "ndarray"] }
 hnsw_rs = "0.3"
 dashmap = "5.5"
@@ -41,7 +41,7 @@ tempfile = "3.8"
 walkdir = "2"
 sha2 = "0.10"
 syn = { version = "=2.0.119", features = ["full"] }
-hub-executor = { git = "https://github.com/Memorithm/scirust-hub.git", rev = "a1ce544d5a6027a224627b738268214775a56881" }
+hub-executor = { git = "https://github.com/Memorithm/scirust-hub.git", rev = "f76ef61cb16dd412ffe6305d76cba8eb94c1a1e7" }
 
 # SciRust is intentionally not a build-time dependency of PAPERS core.
 # Scientific/NAS/symbolic workloads cross a versioned runtime boundary toward
